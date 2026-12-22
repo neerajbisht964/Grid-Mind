@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071426" />
+  <title>GridMind | Smart Electricity Grid Agent System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-logo" src="graphicera_logo.png" alt="Graphic Era University logo" />
+        <div><strong>GridMind</strong><small>SMART GRID INTELLIGENCE</small></div>
+      </div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+      <button class="nav-item" data-view="grid"><span class="nav-icon">⌘</span> Grid topology</button>
+      <button class="nav-item" data-view="scenarios"><span class="nav-icon">⚡</span> Scenario lab</button>
+      <button class="nav-item" data-view="analytics"><span class="nav-icon">▥</span> Analytics</button>
+      <a class="nav-item" href="practical-lab.html" style="text-decoration:none"><span class="nav-icon">⇄</span> Practical I/O Lab</a>
+      <div class="sidebar-bottom">
+        <div class="live-card"><div class="live-row"><span class="pulse"></span><b>Simulation online</b></div><p>Virtual environment · Demo data</p><div class="live-line"><span></span></div><small id="sidebar-status">Grid stable</small></div>
+        <div class="user-profile team-profile-head"><div class="avatar">SS</div><div><b>ShockSquad</b><small>4 project members</small></div><span class="dots">•••</span></div>
+        <div class="team-mini-list" aria-label="ShockSquad team members">
+          <div class="team-mini-member"><span class="member-avatar lead">NB</span><span><b>Neeraj Singh Bisht</b><small>Team Lead</small></span><span class="lead-mark">★</span></div>
+          <div class="team-mini-member"><span class="member-avatar">AS</span><span><b>Ashish Sharma</b><small>Team Member</small></span></div>
+          <div class="team-mini-member"><span class="member-avatar">BP</span><span><b>Bhanu Purohit</b><small>Team Member</small></span></div>
+          <div class="team-mini-member"><span class="member-avatar">SG</span><span><b>Stuti Gusain</b><small>Team Member</small></span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">CONTROL CENTER / <span id="view-name">OVERVIEW</span></div><h1 id="page-title">Smart Grid Overview</h1></div>
+        <div class="top-actions"><span class="demo-pill"><span class="pulse"></span> LIVE SIMULATION</span><button class="icon-btn" id="resetBtn" title="Reset simulation">↻</button><div class="top-avatar">NS</div></div>
+      </header>
+
+      
+      <section class="demand-source-panel" id="uttarakhandDemandPanel" aria-live="polite">
+        <div class="demand-source-heading">
+          <div>
+            <p class="eyebrow">OFFICIAL DATA CONNECTOR</p>
+            <h2>Uttarakhand Electricity Demand</h2>
+            <p class="demand-source-subtitle">State demand-met reading · MW</p>
+          </div>
+          <span id="ukDemandBadge" class="demand-status-badge sample">CHECKING SOURCE</span>
+        </div>
+        <div class="demand-source-reading">
+          <strong id="ukDemandValue">—</strong>
+          <span>MW</span>
+        </div>
+        <p id="ukDemandNote" class="demand-source-note">Checking the official source…</p>
+        <div class="demand-source-meta">
+          <span>Retrieved: <b id="ukDemandRetrieved">—</b></span>
+          <a href="https://www.energymap.in/states/uttarakhand" target="_blank" rel="noreferrer">Open live state snapshot ↗</a>
+        </div>
+        <button type="button" class="demand-refresh-button" id="refreshUttarakhandDemand">↻ Refresh demand</button>
+      </section>
+<section class="view active" id="view-overview">
+        <div class="welcome-row"><div><h2>Good morning, Grid Operator <span>✦</span></h2><p>Monitor power flow, spot anomalies, and coordinate intelligent grid decisions.</p></div><div class="time-chip"><span class="tiny-dot"></span><span id="clock">--:--:--</span> <span class="muted">LOCAL TIME</span></div></div>
+        <div class="metrics-grid">
+          <article class="metric-card"><div class="metric-top"><span>Total generation</span><span class="metric-icon green">ϟ</span></div><div class="metric-value"><span id="generation">842</span><small>MW</small></div><div class="metric-foot"><span class="trend up">↗ 4.8%</span><span>vs previous interval</span></div><div class="sparkline green-spark"><i style="height:35%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:65%"></i><i style="height:53%"></i><i style="height:74%"></i><i style="height:62%"></i><i style="height:88%"></i><i style="height:72%"></i><i style="height:100%"></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Power demand</span><span class="metric-icon blue">⌁</span></div><div class="metric-value"><span id="demandValue">716</span><small>MW</small></div><div class="metric-foot"><span class="trend up">↗ 2.1%</span><span>consumer load</span></div><div class="mini-progress"><span id="demandBar" style="width:72%"></span></div><div class="progress-labels"><span>Current load</span><b id="demandPercent">72%</b></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Renewable share</span><span class="metric-icon yellow">☼</span></div><div class="metric-value"><span id="renewable">38</span><small>%</small></div><div class="metric-foot"><span class="trend up">↗ Clean energy</span><span>solar contribution</span></div><div class="renewable-track"><span id="renewBar" style="width:38%"></span></div><div class="progress-labels"><span>Renewable mix</span><b>Target 50%</b></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Grid health</span><span class="metric-icon green">♥</span></div><div class="metric-value"><span id="healthValue">98.4</span><small>%</small></div><div class="metric-foot"><span class="health-tag" id="healthTag">● Optimal</span><span>system reliability</span></div><div class="health-visual"><div class="health-ring"><div><b id="healthRingText">98</b><small>HEALTH</small></div></div><div class="health-note">All critical<br/>nodes monitored</div></div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel topology-panel">
+            <div class="panel-header"><div><h3>Live grid topology</h3><p>Virtual network · Power flow visualization</p></div><div class="panel-tools"><span class="legend"><i class="legend-dot green-dot"></i> Active</span><span class="legend"><i class="legend-dot orange-dot"></i> High load</span><button class="small-btn" data-goto="grid">Expand ↗</button></div></div>
+            <div class="grid-canvas" id="gridCanvas">
+              <svg class="connections" viewBox="0 0 720 330" preserveAspectRatio="none" aria-label="Electricity network connections">
+                <path class="wire active-wire" data-edge="plant-solar" d="M85 72 L230 55"/>
+                <path class="wire active-wire" data-edge="solar-substation" d="M230 55 L360 100"/>
+                <path class="wire" data-edge="substation-industry" d="M360 100 L505 62"/>
+                <path class="wire active-wire" data-edge="plant-residential" d="M85 72 L130 205"/>
+                <path class="wire active-wire" data-edge="residential-battery" d="M130 205 L280 245"/>
+                <path class="wire active-wire" data-edge="battery-substation" d="M280 245 L360 100"/>
+                <path class="wire active-wire" data-edge="battery-city" d="M280 245 L560 220"/>
+                <path class="wire" data-edge="industry-city" d="M505 62 L560 220"/>
+                <path class="wire" data-edge="substation-hospital" d="M360 100 L420 230"/>
+                <path class="wire" data-edge="hospital-city" d="M420 230 L560 220"/>
+              </svg>
+              <div class="grid-node plant" style="left:8%;top:12%" data-node="plant"><span class="node-symbol">ϟ</span><b>Power plant</b><small>420 MW</small></div>
+              <div class="grid-node solar" style="left:28%;top:7%" data-node="solar"><span class="node-symbol">☼</span><b>Solar farm</b><small id="solarOutput">180 MW</small></div>
+              <div class="grid-node substation" style="left:46%;top:24%" data-node="substation"><span class="node-symbol">⌘</span><b>Substation A</b><small>Load balancing</small></div>
+              <div class="grid-node industry" style="left:70%;top:9%" data-node="industry"><span class="node-symbol">▥</span><b>Industry</b><small>210 MW demand</small></div>
+              <div class="grid-node home" style="left:14%;top:57%" data-node="home"><span class="node-symbol">⌂</span><b>Residential</b><small>180 MW demand</small></div>
+              <div class="grid-node battery" style="left:34%;top:70%" data-node="battery"><span class="node-symbol">▣</span><b>Battery bank</b><small id="batteryStatus">78% charged</small></div>
+              <div class="grid-node hospital" style="left:55%;top:64%" data-node="hospital"><span class="node-symbol">✚</span><b>Hospital</b><small>Priority 1</small></div>
+              <div class="grid-node city" style="left:82%;top:58%" data-node="city"><span class="node-symbol">⌂</span><b>City load</b><small>326 MW demand</small></div>
+              <div class="grid-node line-fault hidden" id="faultMarker" style="left:66%;top:38%"><span class="node-symbol">!</span><b>Line fault</b><small>Reroute required</small></div>
+              <div class="canvas-caption"><span class="pulse"></span> Animated flow indicates active transmission paths</div>
+            </div>
+          </article>
+          <article class="panel alerts-panel"><div class="panel-header"><div><h3>Grid events</h3><p>System activity & alerts</p></div><span class="count-pill" id="eventCount">3 EVENTS</span></div><div class="event-list" id="eventList"><div class="event-item"><span class="event-symbol success">✓</span><div><b>Grid operating normally</b><p>All primary transmission lines are active.</p><small>Just now · System</small></div></div><div class="event-item"><span class="event-symbol info">ϟ</span><div><b>Solar generation updated</b><p>Renewable contribution is within expected range.</p><small>2 min ago · Renewable agent</small></div></div><div class="event-item"><span class="event-symbol warn">↗</span><div><b>Demand forecast refreshed</b><p>Peak demand expected during afternoon hours.</p><small>5 min ago · AI decision layer</small></div></div></div><button class="text-btn" id="clearEvents">Clear event history <span>→</span></button></article>
+        </div>
+
+        <div class="bottom-grid">
+          <article class="panel scenario-panel"><div class="panel-header"><div><h3>Quick scenario controls</h3><p>Test the grid in a safe virtual environment</p></div><span class="sim-tag">SIMULATOR</span></div><div class="scenario-cards"><button class="scenario-card" data-scenario="demand"><span class="scenario-icon demand-icon">↗</span><span><b>Demand surge</b><small>Increase consumer load</small></span><span class="scenario-arrow">↗</span></button><button class="scenario-card" data-scenario="solar"><span class="scenario-icon solar-icon">☁</span><span><b>Low solar output</b><small>Simulate cloudy weather</small></span><span class="scenario-arrow">↗</span></button><button class="scenario-card" data-scenario="failure"><span class="scenario-icon failure-icon">⚡</span><span><b>Line failure</b><small>Test alternate routing</small></span><span class="scenario-arrow">↗</span></button></div></article>
+          <article class="panel recommendation-panel"><div class="panel-header"><div><h3>AI decision assistant</h3><p>Recommendations based on simulated conditions</p></div><span class="ai-badge">✦ AI</span></div><div class="recommendation" id="recommendation"><div class="rec-icon">✦</div><div><b>Grid balance is healthy</b><p>Current generation can meet estimated demand. Maintain normal routing and monitor renewable output.</p><small>CONFIDENCE <b id="confidence">96%</b></small></div></div><button class="outline-btn" id="analyzeBtn">Run grid analysis <span>→</span></button></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-grid">
+        <div class="page-intro"><h2>Grid topology</h2><p>Explore the virtual electricity network and inspect each agent.</p></div>
+        <div class="panel full-topology"><div class="panel-header"><div><h3>Network map</h3><p>Enter a load request and the route is recalculated from the input values.</p></div><span class="sim-tag">INPUT-DRIVEN ROUTING</span></div>
+          <form class="route-input-panel" id="routeInputForm">
+            <label>Consumer / destination<select id="routeTarget"><option value="hospital">Hospital</option><option value="industry">Industry</option><option value="home">Residential</option><option value="city">City load</option></select></label>
+            <label>Requested power (MW)<input id="routeDemandMW" type="number" min="0" max="2000" step="10" value="120" required /></label>
+            <label>Available generation (MW)<input id="routeGenerationMW" type="number" min="0" max="3000" step="10" value="600" required /></label>
+            <label>Transmission condition<select id="failedEdge"><option value="none">All lines working</option><option value="plant-solar">Fault: Power plant — Solar farm</option><option value="solar-substation">Fault: Solar farm — Substation A</option><option value="substation-industry">Fault: Substation A — Industry</option><option value="plant-residential">Fault: Power plant — Residential</option><option value="residential-battery">Fault: Residential — Battery bank</option><option value="battery-substation">Fault: Battery bank — Substation A</option><option value="battery-city">Fault: Battery bank — City load</option><option value="industry-city">Fault: Industry — City load</option><option value="substation-hospital">Fault: Substation A — Hospital</option><option value="hospital-city">Fault: Hospital — City load</option></select></label>
+            <button class="primary-btn" type="submit">Calculate &amp; open results ↗</button>
+          </form>
+          <div class="route-result" id="routeResult" aria-live="polite"><b>Ready for input</b><span>Enter MW values and optionally mark a failed transmission line. Results will open in a separate dashboard.</span></div>
+          <div class="grid-canvas large-canvas" id="largeGrid"></div><p class="topology-footnote">Set a line fault to test rerouting. Submit to open a separate results dashboard with the calculated alternate path. This is an educational network model, not a real grid controller.</p></div>
+        <div class="panel node-table-panel"><div class="panel-header"><div><h3>Component registry</h3><p>Live state of all grid agents</p></div></div><div class="table-wrap"><table><thead><tr><th>COMPONENT</th><th>AGENT TYPE</th><th>OUTPUT / LOAD</th><th>PRIORITY</th><th>STATUS</th></tr></thead><tbody id="nodeTable"></tbody></table></div></div>
+      </section>
+
+      <section class="view" id="view-scenarios">
+        <div class="page-intro"><h2>Scenario lab</h2><p>Inject simulated events and observe how the agent system responds. No real grid is connected.</p></div>
+        <div class="scenario-lab-grid"><div class="panel scenario-selector"><div class="panel-header"><div><h3>Choose a scenario</h3><p>Activate a test condition</p></div></div><button class="lab-option" data-scenario="demand"><span class="scenario-icon demand-icon">↗</span><span><b>Demand surge</b><small>Consumer demand increases by 25%</small></span><span class="option-radio"></span></button><button class="lab-option" data-scenario="solar"><span class="scenario-icon solar-icon">☁</span><span><b>Low solar generation</b><small>Solar farm output falls by 60%</small></span><span class="option-radio"></span></button><button class="lab-option" data-scenario="failure"><span class="scenario-icon failure-icon">⚡</span><span><b>Transmission line failure</b><small>Disable a link and find alternate route</small></span><span class="option-radio"></span></button><button class="lab-option" data-scenario="combined"><span class="scenario-icon combined-icon">◈</span><span><b>Combined grid stress</b><small>Demand surge + low solar + line fault</small></span><span class="option-radio"></span></button><div class="lab-actions"><button class="primary-btn" id="runScenario">Run selected scenario <span>→</span></button><button class="outline-btn" id="restoreGrid">Restore normal grid</button></div></div><div class="panel scenario-result"><div class="panel-header"><div><h3>Simulation results</h3><p>Decision layer output</p></div><span class="status-badge" id="scenarioStatus">READY</span></div><div class="result-empty" id="scenarioResult"><div class="empty-illustration">ϟ</div><h3>Ready to simulate</h3><p>Select a scenario and run it to see changes in demand, generation, grid health, and suggested actions.</p></div></div></div>
+      </section>
+
+      <section class="view" id="view-analytics">
+        <div class="page-intro"><h2>Analytics & performance</h2><p>Understand energy balance and consumer prioritization in the current simulation.</p></div>
+        <div class="metrics-grid analytics-metrics"><article class="metric-card"><div class="metric-top"><span>Energy balance</span><span class="metric-icon green">±</span></div><div class="metric-value"><span id="balanceValue">+126</span><small>MW</small></div><div class="metric-foot"><span>Generation minus demand</span></div></article><article class="metric-card"><div class="metric-top"><span>Active components</span><span class="metric-icon blue">⌘</span></div><div class="metric-value"><span id="activeComponents">8</span><small>/ 8</small></div><div class="metric-foot"><span>Virtual grid nodes</span></div></article><article class="metric-card"><div class="metric-top"><span>Critical loads served</span><span class="metric-icon green">✚</span></div><div class="metric-value"><span id="criticalServed">100</span><small>%</small></div><div class="metric-foot"><span>Hospital & essential services</span></div></article><article class="metric-card"><div class="metric-top"><span>Events processed</span><span class="metric-icon yellow">↯</span></div><div class="metric-value"><span id="processedEvents">3</span></div><div class="metric-foot"><span>Event queue activity</span></div></article></div>
+        <div class="analytics-grid"><article class="panel chart-panel"><div class="panel-header"><div><h3>Generation vs demand</h3><p>Simulated power balance · MW</p></div><span class="sim-tag">CURRENT SCENARIO</span></div><div class="bar-chart" id="powerChart"><div class="chart-y"><span>1000</span><span>750</span><span>500</span><span>250</span><span>0</span></div><div class="chart-area"><div class="chart-grid-lines"><i></i><i></i><i></i><i></i><i></i></div><div class="bar-group"><div class="bar generation-bar" id="generationChartBar" style="height:84%"><span id="generationChartLabel">842</span></div><div class="bar demand-bar" id="demandChartBar" style="height:72%"><span id="demandChartLabel">716</span></div><small>Current</small></div><div class="bar-group"><div class="bar generation-bar muted-bar" style="height:78%"><span>780</span></div><div class="bar demand-bar muted-bar" style="height:68%"><span>680</span></div><small>Previous</small></div><div class="bar-group"><div class="bar generation-bar muted-bar" style="height:88%"><span>880</span></div><div class="bar demand-bar muted-bar" style="height:80%"><span>800</span></div><small>Peak forecast</small></div></div></div><div class="chart-legend"><span><i class="legend-dot blue-dot"></i> Generation</span><span><i class="legend-dot purple-dot"></i> Demand</span></div></article><article class="panel priority-panel"><div class="panel-header"><div><h3>Consumer priority queue</h3><p>Allocation order during shortage</p></div><span class="sim-tag">PRIORITY QUEUE</span></div><div class="priority-list"><div class="priority-item"><span class="priority-number">01</span><span class="priority-icon hospital-pri">✚</span><div><b>Hospital</b><small>Critical medical services</small></div><span class="priority-status served">Served</span></div><div class="priority-item"><span class="priority-number">02</span><span class="priority-icon">⌂</span><div><b>Residential area</b><small>Essential household supply</small></div><span class="priority-status served">Served</span></div><div class="priority-item"><span class="priority-number">03</span><span class="priority-icon">▥</span><div><b>Industry</b><small>Industrial operations</small></div><span class="priority-status served" id="industryServed">Served</span></div><div class="priority-item"><span class="priority-number">04</span><span class="priority-icon">⌂</span><div><b>City load</b><small>General public demand</small></div><span class="priority-status served" id="cityServed">Served</span></div></div><p class="priority-note">Priority is a simulated decision rule, not a real-world dispatch instruction.</p></article></div>
+      </section>
+      <section class="team-section" aria-labelledby="team-title">
+        <div class="team-section-heading"><div><p class="eyebrow">THE PEOPLE BEHIND GRIDMIND</p><h2 id="team-title">Meet ShockSquad</h2><p>Our project team · BCA AI-DS</p></div><span class="team-count">04 MEMBERS</span></div>
+        <div class="team-cards">
+          <article class="team-card"><div class="team-card-top"><div class="team-photo-placeholder lead-photo">NB</div><span class="team-role lead-role">TEAM LEAD</span></div><h3>Neeraj Singh Bisht</h3><p>Project Lead</p><div class="team-card-foot"><span>ShockSquad</span><span>★</span></div></article>
+          <article class="team-card"><div class="team-card-top"><div class="team-photo-placeholder">AS</div><span class="team-role">MEMBER</span></div><h3>Ashish Sharma</h3><p>Project Team</p><div class="team-card-foot"><span>ShockSquad</span><span>•</span></div></article>
+          <article class="team-card"><div class="team-card-top"><div class="team-photo-placeholder">BP</div><span class="team-role">MEMBER</span></div><h3>Bhanu Purohit</h3><p>Project Team</p><div class="team-card-foot"><span>ShockSquad</span><span>•</span></div></article>
+          <article class="team-card"><div class="team-card-top"><div class="team-photo-placeholder">SG</div><span class="team-role">MEMBER</span></div><h3>Stuti Gusain</h3><p>Project Team</p><div class="team-card-foot"><span>ShockSquad</span><span>•</span></div></article>
+        </div>
+      </section>
+      <footer><span>GridMind <b>·</b> AI-Based Smart Electricity Grid Agent System</span><span>ShockSquad · BCA AI-DS <i>•</i> Educational simulation only</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const formatMW = (value) => Number(value).toLocaleString("en-IN", {maximumFractionDigits: 1});
+  async function loadUttarakhandDemand() {
+    const badge = $("ukDemandBadge"), value = $("ukDemandValue"), note = $("ukDemandNote"), retrieved = $("ukDemandRetrieved");
+    if (!badge || !value || !note || !retrieved) return;
+    badge.textContent = "CHECKING SOURCE";
+    note.textContent = "Fetching the latest state snapshot and observation timestamp…";
+    try {
+      const response = await fetch("/api/uttarakhand-demand", {cache: "no-store"});
+      const data = await response.json();
+      retrieved.textContent = data.retrieved_at ? new Date(data.retrieved_at).toLocaleString() : "Unavailable";
+      if (!response.ok || data.demand_mw == null) {
+        value.textContent = "—";
+        badge.textContent = "DATA UNAVAILABLE";
+        badge.className = "demand-status-badge sample";
+        note.textContent = data.note || "No verified reading available. No sample value substituted.";
+      } else {
+        value.textContent = formatMW(data.demand_mw);
+        const labels = {live: "RECENT SOURCE DATA", stale: "STALE DATA", timestamp_unverified: "TIMESTAMP UNVERIFIED"};
+        badge.textContent = labels[data.data_status] || "SOURCE DATA";
+        badge.className = "demand-status-badge " + (data.data_status === "live" ? "official" : "sample");
+        note.textContent = data.note || "";
+        if (data.reading_timestamp) note.textContent += " Observation timestamp: " + data.reading_timestamp + ".";
+      }
+    } catch (error) {
+      value.textContent = "—";
+      badge.textContent = "DATA UNAVAILABLE";
+      badge.className = "demand-status-badge sample";
+      note.textContent = "Could not contact the backend. No live value or sample value is being shown.";
+      retrieved.textContent = "Unavailable";
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    loadUttarakhandDemand();
+    const button = $("refreshUttarakhandDemand");
+    if (button) button.addEventListener("click", loadUttarakhandDemand);
+  });
+})();
+</script>
+
+</body>
+</html>

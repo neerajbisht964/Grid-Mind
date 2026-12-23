@@ -4,6 +4,7 @@ import re
 from heapq import heappush, heappop
 from datetime import datetime
 import os
+import math
 
 app = Flask(__name__, static_folder=".", static_url_path="")
 
@@ -258,21 +259,27 @@ def grid():
 
 @app.post("/api/scenario")
 def scenario():
-    payload = request.get_json(silent=True) or {}
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"ok": False, "error": "Expected a JSON object"}), 400
     name = payload.get("scenario", "normal")
     allowed = {"normal", "demand", "solar", "failure", "combined"}
-    if name not in allowed:
+    if not isinstance(name, str) or name not in allowed:
         return jsonify({"ok": False, "error": "Unknown scenario", "allowed": sorted(allowed)}), 400
     return jsonify(make_result(name))
 
 @app.post("/api/analyze")
 def analyze():
-    payload = request.get_json(silent=True) or {}
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"ok": False, "error": "Expected a JSON object"}), 400
     try:
         generation = float(payload.get("generation_mw", BASE_STATE["generation_mw"]))
         demand = float(payload.get("demand_mw", BASE_STATE["demand_mw"]))
     except (TypeError, ValueError):
         return jsonify({"ok": False, "error": "generation_mw and demand_mw must be numbers"}), 400
+    if not math.isfinite(generation) or not math.isfinite(demand):
+        return jsonify({"ok": False, "error": "Power values must be finite"}), 400
     if generation < 0 or demand < 0:
         return jsonify({"ok": False, "error": "Power values cannot be negative"}), 400
     balance = generation - demand

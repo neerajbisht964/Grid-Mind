@@ -273,10 +273,15 @@ def analyze():
     payload = request.get_json(silent=True)
     if not isinstance(payload, dict):
         return jsonify({"ok": False, "error": "Expected a JSON object"}), 400
+    generation = payload.get("generation_mw", BASE_STATE["generation_mw"])
+    demand = payload.get("demand_mw", BASE_STATE["demand_mw"])
+    # Reject JSON booleans before float() converts them to 0.0 or 1.0.
+    if isinstance(generation, bool) or isinstance(demand, bool):
+        return jsonify({"ok": False, "error": "generation_mw and demand_mw must be numbers"}), 400
     try:
-        generation = float(payload.get("generation_mw", BASE_STATE["generation_mw"]))
-        demand = float(payload.get("demand_mw", BASE_STATE["demand_mw"]))
-    except (TypeError, ValueError):
+        generation = float(generation)
+        demand = float(demand)
+    except (TypeError, ValueError, OverflowError):
         return jsonify({"ok": False, "error": "generation_mw and demand_mw must be numbers"}), 400
     if not math.isfinite(generation) or not math.isfinite(demand):
         return jsonify({"ok": False, "error": "Power values must be finite"}), 400
